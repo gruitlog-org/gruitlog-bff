@@ -22,13 +22,13 @@ export default {
       console.error('Unexpected error', err);
       response = new Response('Er ging iets mis. Probeer het zo meteen opnieuw.', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
-    return withSecurityHeaders(env, response);
+    return withSecurityHeaders(env, new URL(request.url).pathname, response);
   },
 };
 
 // On everything this front door answers, without overriding what a screen
 // set itself (its own Content-Security-Policy).
-function withSecurityHeaders(env: Env, upstream: Response): Response {
+function withSecurityHeaders(env: Env, path: string, upstream: Response): Response {
   const response = new Response(upstream.body, upstream);
   const h = response.headers;
   const setIfAbsent = (name: string, value: string) => {
@@ -41,7 +41,9 @@ function withSecurityHeaders(env: Env, upstream: Response): Response {
   // No screen uses these: change it when one does.
   setIfAbsent('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
   setIfAbsent('Cross-Origin-Opener-Policy', 'same-origin');
-  setIfAbsent('Cross-Origin-Resource-Policy', 'same-origin');
+  // Nothing here is loaded by another site, except an icon: the installer, on an
+  // address of its own, loads one to see whether Radjow can be reached.
+  setIfAbsent('Cross-Origin-Resource-Policy', path.startsWith('/icons/') ? 'cross-origin' : 'same-origin');
   const csp = h.get('Content-Security-Policy');
   if (!csp) h.set('Content-Security-Policy', "frame-ancestors 'none'");
   else if (!/frame-ancestors/.test(csp)) h.set('Content-Security-Policy', `${csp}; frame-ancestors 'none'`);

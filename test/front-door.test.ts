@@ -89,6 +89,12 @@ describe('the screens', () => {
     expect(kv).not.toHaveBeenCalled();
   });
 
+  it('another site may load an icon (the installer checks the address with one), and nothing else', async () => {
+    const policy = async (path: string) => (await call(path, { headers: html })).headers.get('Cross-Origin-Resource-Policy');
+    expect(await policy('/icons/admin-180.png')).toBe('cross-origin');
+    for (const path of ['/', '/console', '/assets/admin-abc.js', '/api/me', '/version']) expect(await policy(path), path).toBe('same-origin');
+  });
+
   it('bundles and icons are public; only bundles are kept for good, and never a missing one', async () => {
     expect((await call('/assets/admin-abc.js')).headers.get('Cache-Control')).toContain('immutable');
     expect((await call('/icons/radjow-192.png')).headers.get('Cache-Control')).toBe('public, max-age=86400');
