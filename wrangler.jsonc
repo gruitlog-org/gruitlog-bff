@@ -1,0 +1,39 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "radjow-bff",
+	// The one public Worker (the backend and frontends have workers_dev: false).
+	"workers_dev": true,
+	"main": "src/index.ts",
+	// Not newer than the test pool's runtime knows (@cloudflare/vitest-pool-workers).
+	"compatibility_date": "2026-08-20",
+	// Next to Arcanum's ports, so both can run at once.
+	"dev": { "port": 8887, "inspector_port": 9987 },
+	"kv_namespaces": [
+		{
+			"binding": "SESSIONS",
+			// Not created yet: `npx wrangler kv namespace create radjow-sessions`
+			// before the first deploy, and its id here. Local development needs none.
+			"id": "00000000000000000000000000000000"
+		}
+	],
+	"services": [
+		{ "binding": "BACKEND", "service": "radjow-backend" },
+		{ "binding": "FRONTENDS", "service": "radjow-frontends" }
+	],
+	"ratelimits": [
+		{
+			"name": "LOGIN_RATE_LIMITER",
+			// Per account, so not Arcanum's 1002.
+			"namespace_id": "2002",
+			"simple": { "limit": 5, "period": 60 }
+		}
+	],
+	"observability": { "enabled": true },
+	"version_metadata": { "binding": "CF_VERSION_METADATA" },
+	"upload_source_maps": true,
+	"vars": {
+		"SESSION_TTL": 604800,
+		// The installation's own address. Set before the first deploy.
+		"FRONTEND_URL": "https://radjow.invalid"
+	}
+}
