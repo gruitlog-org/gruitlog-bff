@@ -1,10 +1,10 @@
 # radjow-bff
 
-Radjow's front door, and its only public Worker: signs people in (OpenID
+gruitlog's front door, and its only public Worker: signs people in (OpenID
 Connect), keeps the session, and passes requests on to
 [radjow-backend](https://github.com/radjow-org/radjow-backend) (the API) and
 [radjow-frontends](https://github.com/radjow-org/radjow-frontends) (the
-screens). What Radjow is, and how the parts fit:
+screens). What gruitlog is, and how the parts fit:
 [radjow](https://github.com/radjow-org/radjow).
 
 | Address | |

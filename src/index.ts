@@ -42,7 +42,7 @@ function withSecurityHeaders(env: Env, path: string, upstream: Response): Respon
   setIfAbsent('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
   setIfAbsent('Cross-Origin-Opener-Policy', 'same-origin');
   // Nothing here is loaded by another site, except an icon: the installer, on an
-  // address of its own, loads one to see whether Radjow can be reached.
+  // address of its own, loads one to see whether gruitlog can be reached.
   setIfAbsent('Cross-Origin-Resource-Policy', path.startsWith('/icons/') ? 'cross-origin' : 'same-origin');
   const csp = h.get('Content-Security-Policy');
   if (!csp) h.set('Content-Security-Policy', "frame-ancestors 'none'");
@@ -72,7 +72,8 @@ async function handle(request: Request, env: Env): Promise<Response> {
 
   // Compiled code and icons, public by nature: the sign-in page needs them
   // before there is a session.
-  if (path.startsWith('/assets/') || path.startsWith('/icons/')) return asset(request, env, path);
+  // And what shows a notification (push-sw.js), which a browser fetches by itself.
+  if (path.startsWith('/assets/') || path.startsWith('/icons/') || path === '/push-sw.js') return asset(request, env, path);
 
   const store = new CloudflareKVSessionStore(env.SESSIONS, env);
   if (path === '/login' || path === '/callback' || path === '/logout') return new AuthRoutesHandler(store, env).processAuthRoute(request);

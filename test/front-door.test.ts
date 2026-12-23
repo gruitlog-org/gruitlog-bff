@@ -98,6 +98,7 @@ describe('the screens', () => {
   it('bundles and icons are public; only bundles are kept for good, and never a missing one', async () => {
     expect((await call('/assets/admin-abc.js')).headers.get('Cache-Control')).toContain('immutable');
     expect((await call('/icons/radjow-192.png')).headers.get('Cache-Control')).toBe('public, max-age=86400');
+    expect((await call('/push-sw.js')).status).toBe(200);
     const missing = await call('/assets/missing.js');
     expect(missing.status).toBe(404);
     expect(missing.headers.get('Cache-Control')).toBeNull();
