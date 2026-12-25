@@ -63,7 +63,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     return json({
       version: env.CF_VERSION_METADATA?.id ?? 'local',
       git_commit: env.GIT_COMMIT_SHA ?? null,
-      release: env.GRUITLOG_VERSION || env.RADJOW_VERSION || null,
+      release: env.GRUITLOG_VERSION || null,
       source_url: env.SOURCE_URL || DEFAULT_SOURCE_URL,
       // Whether /installer is there: the console shows its link.
       installer: installerAvailable(env),

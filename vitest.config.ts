@@ -34,7 +34,7 @@ export default defineConfig({
             miniflare: {
               // Test values, over anything in a developer's own .dev.vars.
               bindings: {
-                FRONTEND_URL: 'https://radjow.test',
+                FRONTEND_URL: 'https://gruitlog.test',
                 BACKEND_LOCAL_URL: '',
                 FRONTENDS_LOCAL_URL: '',
                 BFF_INTERNAL_KEY: 'test-bff-key',

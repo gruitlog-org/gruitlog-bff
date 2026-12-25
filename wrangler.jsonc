@@ -11,7 +11,7 @@
 	"kv_namespaces": [
 		{
 			"binding": "SESSIONS",
-			// Not created yet: `npx wrangler kv namespace create radjow-sessions`
+			// Not created yet: `npx wrangler kv namespace create gruitlog-sessions`
 			// before the first deploy, and its id here. Local development needs none.
 			"id": "00000000000000000000000000000000"
 		}
@@ -34,6 +34,6 @@
 	"vars": {
 		"SESSION_TTL": 604800,
 		// The installation's own address. Set before the first deploy.
-		"FRONTEND_URL": "https://radjow.invalid"
+		"FRONTEND_URL": "https://gruitlog.invalid"
 	}
 }

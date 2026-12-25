@@ -4,7 +4,7 @@ import worker from '../src/index';
 import { CloudflareKVSessionStore } from '../src/adapters/kv_session_store';
 import type { Env, SessionData } from '../src/types';
 
-export const BASE = 'https://radjow.test'; // FRONTEND_URL in vitest.config.ts
+export const BASE = 'https://gruitlog.test'; // FRONTEND_URL in vitest.config.ts
 export const ISSUER = 'https://login.test';
 
 export function fakeJwt(payload: Record<string, unknown>): string {
@@ -49,8 +49,8 @@ export function mockProvider({ claims = {}, userinfo = {}, idToken, refresh }: P
 }
 
 export const cookieOf = (res: Response, name: string) => res.headers.getSetCookie().find((c) => c.startsWith(`${name}=`) && !c.startsWith(`${name}=;`))?.split(';')[0];
-export const stateOf = (res: Response) => cookieOf(res, 'radjow_login')!;
-export const sessionOf = (res: Response) => cookieOf(res, '__Host-radjow_session');
+export const stateOf = (res: Response) => cookieOf(res, 'gruitlog_login')!;
+export const sessionOf = (res: Response) => cookieOf(res, '__Host-gruitlog_session');
 
 // The browser's whole way through; returns the callback's answer.
 export async function signIn(returnTo = ''): Promise<Response> {
@@ -71,7 +71,7 @@ export async function storeSession(data: Partial<SessionData> = {}): Promise<{ i
     issuer: ISSUER,
     ...data,
   } satisfies SessionData);
-  return { id, cookie: `__Host-radjow_session=${id}` };
+  return { id, cookie: `__Host-gruitlog_session=${id}` };
 }
 
 export const kvKeys = async () => (await env.SESSIONS.list()).keys.map((k) => k.name);

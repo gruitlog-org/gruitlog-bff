@@ -16,7 +16,7 @@ export function isDevelopment(env: Env): boolean {
 }
 
 export function sessionCookieName(env: Env): string {
-  return isDevelopment(env) ? 'radjow_session' : '__Host-radjow_session';
+  return isDevelopment(env) ? 'gruitlog_session' : '__Host-gruitlog_session';
 }
 
 const secure = (env: Env) => (isDevelopment(env) ? '' : '; Secure');
@@ -37,14 +37,18 @@ export function cookieValue(request: Request, name: string): string | null {
   return null;
 }
 
+// The cookie's name until 0.9.2: whoever is signed in stays so. Can go once
+// those sessions are over (SESSION_TTL).
+const EARLIER_COOKIE = '__Host-radjow_session';
+
 // Only what this front door itself hands out: never a stray value as a KV key.
 export function sessionIdFrom(request: Request, env: Env): string | null {
-  const id = cookieValue(request, sessionCookieName(env));
+  const id = cookieValue(request, sessionCookieName(env)) ?? cookieValue(request, EARLIER_COOKIE);
   return id && /^[0-9a-f]{64}$/.test(id) ? id : null;
 }
 
 // The login's own short-lived cookie (bff/auth.ts): its signed state.
-export const LOGIN_STATE_COOKIE = 'radjow_login';
+export const LOGIN_STATE_COOKIE = 'gruitlog_login';
 
 export function loginStateCookie(env: Env, value: string, maxAge: number): string {
   return `${LOGIN_STATE_COOKIE}=${value}; Path=/callback; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure(env)}`;

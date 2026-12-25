@@ -52,7 +52,7 @@ describe('the API', () => {
   it('writes only from this very site (a sibling subdomain gets the cookie sent along too)', async () => {
     const { cookie } = await storeSession();
     const post = (headers: Record<string, string>, url = BASE) => call(`${url}/api/organizations/o1/members`, { method: 'POST', headers: { Cookie: cookie, ...headers }, body: '{"a":1}' });
-    for (const headers of [{ Origin: 'https://www.radjow.test' }, { Origin: 'null' }, { 'Sec-Fetch-Site': 'same-site' }, { 'Sec-Fetch-Site': 'cross-site' }] as Record<string, string>[]) {
+    for (const headers of [{ Origin: 'https://www.gruitlog.test' }, { Origin: 'null' }, { 'Sec-Fetch-Site': 'same-site' }, { 'Sec-Fetch-Site': 'cross-site' }] as Record<string, string>[]) {
       expect((await post(headers)).status, JSON.stringify(headers)).toBe(403);
     }
     const ok = (await (await post({ Origin: BASE })).json()) as Echo;
@@ -97,7 +97,7 @@ describe('the screens', () => {
 
   it('bundles and icons are public; only bundles are kept for good, and never a missing one', async () => {
     expect((await call('/assets/admin-abc.js')).headers.get('Cache-Control')).toContain('immutable');
-    expect((await call('/icons/radjow-192.png')).headers.get('Cache-Control')).toBe('public, max-age=86400');
+    expect((await call('/icons/gruitlog-192.png')).headers.get('Cache-Control')).toBe('public, max-age=86400');
     expect((await call('/push-sw.js')).status).toBe(200);
     const missing = await call('/assets/missing.js');
     expect(missing.status).toBe(404);

@@ -76,7 +76,7 @@ describe('a whole sign-in on Node', () => {
       SESSIONS_DB: path.join(dir, 'sessions.db'),
       BFF_INTERNAL_KEY: 'k',
       DEFAULT_IDP_ISSUER_URL: login.issuer,
-      DEFAULT_IDP_CLIENT_ID: 'radjow-local',
+      DEFAULT_IDP_CLIENT_ID: 'gruitlog-local',
       DEFAULT_IDP_CLIENT_SECRET: 'local-only',
     });
     if (!server.listening) await once(server, 'listening');
@@ -101,7 +101,7 @@ describe('a whole sign-in on Node', () => {
     const back = await get(new URL(authorize).origin + '/authorize', {}, { method: 'POST', body: form });
     const landed = await get(back.headers.get('Location')!, { Cookie: cookies(toProvider)[0] });
     expect(landed.headers.get('Location')).toBe(`${bff}/console`);
-    const session = cookies(landed).find((c) => c.startsWith('radjow_session=') && c.length > 20)!;
+    const session = cookies(landed).find((c) => c.startsWith('gruitlog_session=') && c.length > 20)!;
 
     expect(await (await get('/console', { Cookie: session })).text()).toBe('frontends /admin.html');
     const api = (await (await get('/api/organizations/memberships', { Cookie: session })).json()) as Record<string, string>;
@@ -114,11 +114,11 @@ describe('a whole sign-in on Node', () => {
   });
 
   it('the pretend provider sends nobody to another address, and wants PKCE to match', async () => {
-    const q = 'client_id=radjow-local&code_challenge_method=S256&code_challenge=x&state=s';
+    const q = 'client_id=gruitlog-local&code_challenge_method=S256&code_challenge=x&state=s';
     expect((await get(`${login.issuer}/authorize?${q}&redirect_uri=https://evil.test/callback`)).status).toBe(400);
     const res = await get(`${login.issuer}/authorize`, {}, { method: 'POST', body: new URLSearchParams(`${q}&redirect_uri=${bff}/callback&email=a@b.test&name=A`) });
     const code = new URL(res.headers.get('Location')!).searchParams.get('code')!;
-    const token = await get(`${login.issuer}/token`, {}, { method: 'POST', body: new URLSearchParams({ grant_type: 'authorization_code', code, client_id: 'radjow-local', client_secret: 'local-only', code_verifier: 'wrong' }) });
+    const token = await get(`${login.issuer}/token`, {}, { method: 'POST', body: new URLSearchParams({ grant_type: 'authorization_code', code, client_id: 'gruitlog-local', client_secret: 'local-only', code_verifier: 'wrong' }) });
     expect(token.status).toBe(400);
   });
 });

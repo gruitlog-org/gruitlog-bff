@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 
-export function startDevLogin({ port = 8893, client = 'radjow-local', secret = 'local-only', allowed = ['http://localhost:8887/callback', 'http://127.0.0.1:8887/callback'] } = {}) {
+export function startDevLogin({ port = 8893, client = 'gruitlog-local', secret = 'local-only', allowed = ['http://localhost:8887/callback', 'http://127.0.0.1:8887/callback'] } = {}) {
   const codes = new Map(); // code -> who, for which PKCE challenge
   const tokens = new Map(); // access and refresh token -> who
   let issuer;

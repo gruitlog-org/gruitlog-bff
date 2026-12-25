@@ -8,8 +8,8 @@ import { decodeJwtPayload, toEmailVerified } from '../src/bff/jwt';
 import { backendPath, isKnownApiRoute } from '../src/routes/router';
 import type { Env } from '../src/types';
 
-const env = { FRONTEND_URL: 'https://radjow.test' } as unknown as Env;
-const withCookie = (cookie: string) => new Request('https://radjow.test/', { headers: { Cookie: cookie } });
+const env = { FRONTEND_URL: 'https://gruitlog.test' } as unknown as Env;
+const withCookie = (cookie: string) => new Request('https://gruitlog.test/', { headers: { Cookie: cookie } });
 
 describe('base64url', () => {
   it('round-trips any bytes, with no +, / or padding', () => {
@@ -79,7 +79,7 @@ describe('cookies', () => {
       fc.property(fc.string(), fc.string(), (header, wanted) => {
         const clean = header.replace(/[^\x20-\x7e]/g, '');
         cookieValue(withCookie(clean), wanted);
-        const id = sessionIdFrom(withCookie(`__Host-radjow_session=${clean}`), env);
+        const id = sessionIdFrom(withCookie(`__Host-gruitlog_session=${clean}`), env);
         if (id !== null) expect(id).toMatch(/^[0-9a-f]{64}$/);
       }),
     );

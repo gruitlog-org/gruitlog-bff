@@ -64,10 +64,10 @@ describe('/callback', () => {
     const res = await signIn('/console/lots?q=1');
     expect(res.status).toBe(302);
     expect(res.headers.get('Location')).toBe(`${BASE}/console/lots?q=1`);
-    const cookie = res.headers.getSetCookie().find((c) => c.startsWith('__Host-radjow_session='))!;
+    const cookie = res.headers.getSetCookie().find((c) => c.startsWith('__Host-gruitlog_session='))!;
     for (const part of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/']) expect(cookie).toContain(part);
     expect(cookie).not.toContain('Domain');
-    expect(cookieOf(res, 'radjow_login')).toBeUndefined(); // used up
+    expect(cookieOf(res, 'gruitlog_login')).toBeUndefined(); // used up
     expect(seen[0].body.get('code_verifier')).toBeTruthy();
     expect(await (await call('/whoami', { headers: { Cookie: sessionOf(res)! } })).json()).toMatchObject({ sub: 'u1', email: 'an@example.test', issuer: ISSUER });
   });
@@ -120,14 +120,16 @@ describe('the session', () => {
     const other = 'f'.repeat(64);
     await env.SESSIONS.put(other, raw);
     await env.SESSIONS.put('e'.repeat(64), JSON.stringify({ access_token: 'planted', issuer: ISSUER, id_token: fakeJwt({ sub: 'x' }) }));
-    expect((await call('/whoami', { headers: { Cookie: `__Host-radjow_session=${other}` } })).status).toBe(401);
-    expect((await call('/whoami', { headers: { Cookie: `__Host-radjow_session=${'e'.repeat(64)}` } })).status).toBe(401);
+    expect((await call('/whoami', { headers: { Cookie: `__Host-gruitlog_session=${other}` } })).status).toBe(401);
+    expect((await call('/whoami', { headers: { Cookie: `__Host-gruitlog_session=${'e'.repeat(64)}` } })).status).toBe(401);
     expect((await call('/whoami', { headers: { Cookie: cookie } })).status).toBe(200);
   });
 
   it('is not read from a cookie without the __Host- prefix (another subdomain could plant one)', async () => {
     const { id } = await storeSession();
-    expect((await call('/whoami', { headers: { Cookie: `radjow_session=${id}` } })).status).toBe(401);
+    // Its name until 0.9.2: whoever was signed in stays so.
+    expect((await call('/whoami', { headers: { Cookie: `__Host-radjow_session=${id}` } })).status).toBe(200);
+    expect((await call('/whoami', { headers: { Cookie: `gruitlog_session=${id}` } })).status).toBe(401);
   });
 
   it('is refreshed when it runs out; a refusal ends it, an unreachable provider does not', async () => {
@@ -177,7 +179,7 @@ describe('/logout', () => {
     const to = new URL(res.headers.get('Location')!);
     expect(`${to.origin}${to.pathname}`).toBe(`${ISSUER}/logout`);
     expect(to.searchParams.get('post_logout_redirect_uri')).toBe(BASE);
-    expect(res.headers.get('Set-Cookie')).toMatch(/^__Host-radjow_session=;.*Max-Age=0/);
+    expect(res.headers.get('Set-Cookie')).toMatch(/^__Host-gruitlog_session=;.*Max-Age=0/);
     expect(await env.SESSIONS.get(id)).toBeNull();
   });
 

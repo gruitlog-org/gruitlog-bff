@@ -25,8 +25,6 @@ export interface Env {
   SOURCE_URL?: string;
   // The installed release; unset when deployed straight from the repos.
   GRUITLOG_VERSION?: string;
-  // The same, from an installer before 0.9.0.
-  RADJOW_VERSION?: string;
   GIT_COMMIT_SHA?: string;
   // The root of the bff's own keys (bff/crypto.ts).
   BFF_INTERNAL_KEY: string;

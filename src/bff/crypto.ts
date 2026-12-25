@@ -28,6 +28,7 @@ async function derive(env: Env, purpose: string, algorithm: Parameters<SubtleCry
   if (!env.BFF_INTERNAL_KEY) throw new Error('BFF_INTERNAL_KEY is not set');
   const base = await crypto.subtle.importKey('raw', encoder.encode(env.BFF_INTERNAL_KEY), 'HKDF', false, ['deriveKey']);
   return crypto.subtle.deriveKey(
+    // (The name from before gruitlog: another one, and nothing sealed opens any more.)
     { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: encoder.encode(`radjow-bff:${purpose}`) },
     base,
     algorithm,
