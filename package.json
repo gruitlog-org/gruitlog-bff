@@ -12,7 +12,7 @@
     "start:node": "node dist/node.mjs"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.22.0",
+    "@cloudflare/vitest-pool-workers": "^0.23.0",
     "@cloudflare/workers-types": "^5.20261210.1",
     "@types/node": "^26.6.12",
     "@vitest/runner": "^4.1.11",
