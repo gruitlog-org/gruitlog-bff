@@ -120,7 +120,7 @@ describe('on every answer', () => {
   });
 
   it('/version says what runs and where its source is', async () => {
-    expect(await (await call('/version', undefined, { RADJOW_VERSION: '0.1.4' })).json()).toMatchObject({ release: '0.1.4', source_url: 'https://github.com/radjow-org' });
+    expect(await (await call('/version', undefined, { GRUITLOG_VERSION: '0.1.4' })).json()).toMatchObject({ release: '0.1.4', source_url: 'https://github.com/gruitlog-org' });
     expect(await (await call('/version', undefined, { SOURCE_URL: 'https://example.test/fork' })).json()).toMatchObject({ release: null, source_url: 'https://example.test/fork' });
   });
 

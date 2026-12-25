@@ -2,10 +2,10 @@
 
 gruitlog's front door, and its only public Worker: signs people in (OpenID
 Connect), keeps the session, and passes requests on to
-[radjow-backend](https://github.com/radjow-org/radjow-backend) (the API) and
-[radjow-frontends](https://github.com/radjow-org/radjow-frontends) (the
+[radjow-backend](https://github.com/gruitlog-org/radjow-backend) (the API) and
+[radjow-frontends](https://github.com/gruitlog-org/radjow-frontends) (the
 screens). What gruitlog is, and how the parts fit:
-[radjow](https://github.com/radjow-org/radjow).
+[radjow](https://github.com/gruitlog-org/radjow).
 
 | Address | |
 |---|---|

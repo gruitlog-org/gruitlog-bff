@@ -24,6 +24,8 @@ export interface Env {
   // The source of what this installation runs (AGPL-3.0 section 13). Unset: the upstream repos.
   SOURCE_URL?: string;
   // The installed release; unset when deployed straight from the repos.
+  GRUITLOG_VERSION?: string;
+  // The same, from an installer before 0.9.0.
   RADJOW_VERSION?: string;
   GIT_COMMIT_SHA?: string;
   // The root of the bff's own keys (bff/crypto.ts).
