@@ -14,7 +14,7 @@ import { httpFetcher } from '../../src/node/fetcher';
 import { SqliteKV } from '../../src/node/kv';
 import { MemoryRateLimit } from '../../src/node/rate-limit';
 
-const dir = mkdtempSync(path.join(tmpdir(), 'radjow-bff-'));
+const dir = mkdtempSync(path.join(tmpdir(), 'gruitlog-bff-'));
 const portOf = (server: { address(): unknown }) => (server.address() as net.AddressInfo).port;
 async function listen(server: http.Server): Promise<string> {
   server.listen(0, '127.0.0.1');

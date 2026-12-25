@@ -1,5 +1,5 @@
 // The API routes this front door lets through. Everything goes to
-// radjow-backend, and only for someone signed in: there is no public route
+// gruitlog-backend, and only for someone signed in: there is no public route
 // under /api. Who may do what is the backend's decision (organizations/auth.ts).
 const ROUTES: { pattern: RegExp; from: string; to: string }[] = [
   { pattern: /^\/api\/organizations(\/|$)/, from: '/api/organizations', to: '/organizations' },

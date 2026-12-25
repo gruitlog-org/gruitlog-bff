@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "radjow-bff",
+	"name": "gruitlog-bff",
 	// The one public Worker (the backend and frontends have workers_dev: false).
 	"workers_dev": true,
 	"main": "src/index.ts",
@@ -17,8 +17,8 @@
 		}
 	],
 	"services": [
-		{ "binding": "BACKEND", "service": "radjow-backend" },
-		{ "binding": "FRONTENDS", "service": "radjow-frontends" }
+		{ "binding": "BACKEND", "service": "gruitlog-backend" },
+		{ "binding": "FRONTENDS", "service": "gruitlog-frontends" }
 	],
 	"ratelimits": [
 		{

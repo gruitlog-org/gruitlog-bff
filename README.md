@@ -1,11 +1,11 @@
-# radjow-bff
+# gruitlog-bff
 
 gruitlog's front door, and its only public Worker: signs people in (OpenID
 Connect), keeps the session, and passes requests on to
-[radjow-backend](https://github.com/gruitlog-org/radjow-backend) (the API) and
-[radjow-frontends](https://github.com/gruitlog-org/radjow-frontends) (the
+[gruitlog-backend](https://github.com/gruitlog-org/gruitlog-backend) (the API) and
+[gruitlog-frontends](https://github.com/gruitlog-org/gruitlog-frontends) (the
 screens). What gruitlog is, and how the parts fit:
-[radjow](https://github.com/gruitlog-org/radjow).
+[gruitlog](https://github.com/gruitlog-org/gruitlog).
 
 | Address | |
 |---|---|
@@ -20,7 +20,7 @@ are in KV, encrypted with a key that only that cookie has.
 
 ## Run it
 
-Everything at once: `node dev.mjs` in the `radjow` repo. By itself:
+Everything at once: `node dev.mjs` in the `gruitlog` repo. By itself:
 
 ```sh
 cp .dev.vars.example .dev.vars   # works as it is

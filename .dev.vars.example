@@ -5,7 +5,7 @@ FRONTENDS_LOCAL_URL=http://localhost:8891
 BFF_INTERNAL_KEY=local-only-any-long-value
 
 # The login provider. As it is: a pretend one on this computer
-# (npm run dev:login). For a real one, run `node dev.mjs login` in the radjow
+# (npm run dev:login). For a real one, run `node dev.mjs login` in the gruitlog
 # repo, or fill in its issuer and a client with http://localhost:8887/callback
 # as redirect URI.
 DEFAULT_IDP_ISSUER_URL=http://localhost:8893

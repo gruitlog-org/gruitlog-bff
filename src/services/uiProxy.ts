@@ -1,7 +1,7 @@
 import type { Env } from '../types';
 import { isDevelopment } from '../bff/cookie';
 
-// The screens are static files (radjow-frontends): the session cookie and
+// The screens are static files (gruitlog-frontends): the session cookie and
 // any Authorization stay with the bff.
 function forFrontends(request: Request): Headers {
   const headers = new Headers(request.headers);

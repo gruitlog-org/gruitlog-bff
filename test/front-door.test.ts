@@ -57,7 +57,7 @@ describe('the API', () => {
     }
     const ok = (await (await post({ Origin: BASE })).json()) as Echo;
     expect(ok).toMatchObject({ method: 'POST', body: '{"a":1}' });
-    const workersDev = 'https://radjow-bff.someone.workers.dev';
+    const workersDev = 'https://gruitlog-bff.someone.workers.dev';
     expect((await post({ Origin: workersDev }, workersDev)).status).toBe(200);
   });
 });

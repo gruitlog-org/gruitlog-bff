@@ -18,7 +18,7 @@ export function setIdentityHeaders(headers: Headers, auth: AuthResult): void {
   if (identity.name) headers.set('X-User-Name', encodeURIComponent(identity.name));
 }
 
-// To radjow-backend: over the service binding, or (local development) plain
+// To gruitlog-backend: over the service binding, or (local development) plain
 // HTTP. Neither the session cookie nor anything in Authorization goes along.
 export async function forwardToBackend(request: Request, env: Env, auth: AuthResult, path: string): Promise<Response> {
   const url = new URL(request.url);

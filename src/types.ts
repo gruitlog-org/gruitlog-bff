@@ -3,7 +3,7 @@ export interface NormalizedIdentity {
   email: string;
   name: string;
   // Which issuer authenticated this identity: a bare sub is only unique
-  // within the issuer that made it (radjow-backend's memberships.issuer).
+  // within the issuer that made it (gruitlog-backend's memberships.issuer).
   issuer: string;
   // The provider's `email_verified` claim; undefined when it sent none.
   // Forwarded as X-User-Email-Verified: the backend never activates an
@@ -35,7 +35,7 @@ export interface Env {
   DEFAULT_IDP_CLIENT_ID?: string;
   DEFAULT_IDP_CLIENT_SECRET?: string;
   DEFAULT_IDP_SCOPES?: string;
-  // radjow-installer at /installer/* (services/installer.ts): it adds both
+  // gruitlog-installer at /installer/* (services/installer.ts): it adds both
   // itself when it installs this Worker.
   INSTALLER?: Fetcher;
   INSTALLER_INTERNAL_KEY?: string;

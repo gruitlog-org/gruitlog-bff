@@ -1,5 +1,5 @@
-// radjow-bff: the one public Worker. Sign-in and session, the screens
-// (radjow-frontends) and the API (radjow-backend) behind it.
+// gruitlog-bff: the one public Worker. Sign-in and session, the screens
+// (gruitlog-frontends) and the API (gruitlog-backend) behind it.
 import type { Env } from './types';
 import { CloudflareKVSessionStore } from './adapters/kv_session_store';
 import { AuthRoutesHandler } from './bff/authroutes';
@@ -114,7 +114,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   return page(request, env, screen!);
 }
 
-// Which screen an address is (radjow-frontends, one file per screen).
+// Which screen an address is (gruitlog-frontends, one file per screen).
 function screenFor(path: string): string | null {
   if (path === '/') return '/brew.html';
   if (path === '/console' || path.startsWith('/console/')) return '/admin.html';

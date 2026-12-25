@@ -12,7 +12,7 @@ afterEach(() => {
 describe('/login', () => {
   it('goes to the provider with PKCE and FRONTEND_URL/callback, whatever address it sees', async () => {
     // here=1: sent on already, and still seen under another name (a proxy).
-    for (const url of [`${BASE}/login`, 'https://radjow-bff.someone.workers.dev/login?here=1']) {
+    for (const url of [`${BASE}/login`, 'https://gruitlog-bff.someone.workers.dev/login?here=1']) {
       const res = await call(url);
       const to = new URL(res.headers.get('Location')!);
       expect(`${to.origin}${to.pathname}`).toBe(`${ISSUER}/authorize`);
@@ -24,7 +24,7 @@ describe('/login', () => {
   });
 
   it('started on another address of the installation, goes on at its own - once', async () => {
-    const res = await call('https://radjow-bff.someone.workers.dev/login?returnTo=%2Fconsole%3Fa%3D1');
+    const res = await call('https://gruitlog-bff.someone.workers.dev/login?returnTo=%2Fconsole%3Fa%3D1');
     expect(res.status).toBe(302);
     const to = res.headers.get('Location')!;
     expect(to).toBe(`${BASE}/login?returnTo=%2Fconsole%3Fa%3D1&here=1`);

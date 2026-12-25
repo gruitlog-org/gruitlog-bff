@@ -1,4 +1,4 @@
-// /installer/*: radjow-installer, reached through this bff once an
+// /installer/*: gruitlog-installer, reached through this bff once an
 // installation runs. The installer adds the INSTALLER binding and
 // INSTALLER_INTERNAL_KEY when it uploads this Worker; without both the route
 // doesn't exist (404). Who may use it is the installer's own decision (its

@@ -1,14 +1,14 @@
 import { cloudflareTest } from '@cloudflare/vitest-pool-workers';
 import { defineConfig } from 'vitest/config';
 
-// Stand-in for radjow-frontends: every file is a tiny page naming itself.
+// Stand-in for gruitlog-frontends: every file is a tiny page naming itself.
 function frontends(request: Request) {
   const path = new URL(request.url).pathname;
   if (path.includes('missing')) return new Response('nope', { status: 404 });
   return new Response(`<html>frontends ${path} cookie=${request.headers.get('Cookie') ?? '-'}</html>`, { headers: { 'Content-Type': 'text/html', ...(path.endsWith('.html') ? { 'Content-Security-Policy': "default-src 'self'" } : {}) } });
 }
 
-// Stand-in for radjow-backend: echoes what it was sent.
+// Stand-in for gruitlog-backend: echoes what it was sent.
 async function backend(request: Request) {
   const url = new URL(request.url);
   return Response.json({ path: url.pathname, search: url.search, method: request.method, headers: Object.fromEntries(request.headers), body: await request.text() });
