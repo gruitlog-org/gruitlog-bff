@@ -27,6 +27,17 @@ export class AuthRoutesHandler {
     const path = url.pathname;
 
     if (path === '/login') {
+      // On another address of this installation (its old domain, workers.dev):
+      // sign in at its own, where the provider comes back to and the cookies
+      // have to be. Once: behind a proxy the address seen here may never match.
+      const own = new URL(this.env.FRONTEND_URL);
+      if (url.host !== own.host && !url.searchParams.has('here')) {
+        const there = new URL('/login', own);
+        const returnTo = url.searchParams.get('returnTo');
+        if (returnTo) there.searchParams.set('returnTo', sanitizeReturnTo(returnTo));
+        there.searchParams.set('here', '1');
+        return new Response(null, { status: 302, headers: { Location: there.toString() } });
+      }
       return this.startLogin(sanitizeReturnTo(url.searchParams.get('returnTo')), request);
     }
 
