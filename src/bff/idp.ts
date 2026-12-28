@@ -7,10 +7,18 @@ import type { Env, IdpSettings } from '../types';
 const DISCOVERY_TTL_MS = 60 * 60 * 1000;
 const discoveryCache = new Map<string, { at: number; endpoints: IdpSettings['endpoints'] }>();
 
+// Without the slashes at the end. Not /\/+$/: on a long run of slashes that
+// isn't at the end, that takes quadratic time (CodeQL js/polynomial-redos).
+export function withoutTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === '/') end--;
+  return url.slice(0, end);
+}
+
 export async function discoverEndpoints(issuerUrl: string): Promise<IdpSettings['endpoints']> {
   const cached = discoveryCache.get(issuerUrl);
   if (cached && Date.now() - cached.at < DISCOVERY_TTL_MS) return cached.endpoints;
-  const res = await fetch(`${issuerUrl.replace(/\/+$/, '')}/.well-known/openid-configuration`);
+  const res = await fetch(`${withoutTrailingSlashes(issuerUrl)}/.well-known/openid-configuration`);
   if (!res.ok) throw new Error(`The login provider's discovery document answered ${res.status}`);
   const doc = (await res.json()) as Record<string, unknown>;
   const text = (key: string) => (typeof doc[key] === 'string' ? (doc[key] as string) : undefined);

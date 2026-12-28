@@ -4,6 +4,7 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { cookieValue, sessionIdFrom } from '../src/bff/cookie';
 import { base64url, fromBase64url, timingSafeEqual } from '../src/bff/crypto';
+import { withoutTrailingSlashes } from '../src/bff/idp';
 import { decodeJwtPayload, toEmailVerified } from '../src/bff/jwt';
 import { backendPath, isKnownApiRoute } from '../src/routes/router';
 import type { Env } from '../src/types';
@@ -95,5 +96,26 @@ describe('routes', () => {
         if (to !== null) expect(to).toMatch(/^\/organizations(\/|$)/);
       }),
     );
+  });
+});
+
+describe('withoutTrailingSlashes', () => {
+  it('takes off every slash at the end and nothing else', () => {
+    fc.assert(
+      fc.property(fc.string(), fc.nat({ max: 5 }), (text, slashes) => {
+        const bare = withoutTrailingSlashes(text);
+        expect(bare.endsWith('/')).toBe(false);
+        expect(/^\/*$/.test(text.slice(bare.length)) && text.startsWith(bare)).toBe(true);
+        expect(withoutTrailingSlashes(text + '/'.repeat(slashes))).toBe(bare);
+      }),
+    );
+    expect(withoutTrailingSlashes('https://login.test/realms/a//')).toBe('https://login.test/realms/a');
+  });
+
+  it('stays fast on a long run of slashes in the middle', () => {
+    const long = `https://login.test${'/'.repeat(200_000)}x`;
+    const start = performance.now();
+    expect(withoutTrailingSlashes(long)).toBe(long);
+    expect(performance.now() - start).toBeLessThan(1000);
   });
 });
