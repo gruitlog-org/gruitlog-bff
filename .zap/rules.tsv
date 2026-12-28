@@ -4,3 +4,4 @@
 10112	IGNORE	(informational: /login sets its state cookie)
 90004	IGNORE	(COOP and CORP are set on everything; no COEP: nothing here needs cross-origin isolation)
 90005	IGNORE	(about the requests of ZAP itself lacking Sec-Fetch-*: browsers send them; writes are checked on Origin / Sec-Fetch-Site)
+10094	IGNORE	(Vite's hashed file names, a character table in a bundle, and the one-time state and PKCE challenge of a sign-in: nothing secret)
