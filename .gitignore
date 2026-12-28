@@ -3,3 +3,7 @@ node_modules/
 dist/
 .dev.vars
 .DS_Store
+
+# .zap/scan.sh
+zap-report/
+wrangler.log
